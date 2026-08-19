@@ -1,0 +1,147 @@
+!! NETLAB+ saved configuration: time="2026-07-22 04:20:28 UTC" device="R1" hardware="C4221-S01" reservation="646"
+!
+! Last configuration change at 22:02:41 UTC Tue Jul 21 2026
+!
+version 16.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+platform qfp utilization monitor load 80
+platform punt-keepalive disable-kernel-core
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$Bx1t$3YDn8t6Q6Ybc3CNC4Twc9.
+!
+no aaa new-model
+!
+no ip domain lookup
+!
+!
+!
+login on-success log
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+ipv6 unicast-routing
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+no license smart enable
+diagnostic bootup level minimal
+!
+spanning-tree extend system-id
+!
+!
+!
+!
+redundancy
+ mode none
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface Loopback1
+ ip address 10.1.0.1 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:10::1/64
+ no shutdown
+!
+interface Loopback2
+ ip address 209.165.200.225 255.255.255.224
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:209::1/64
+ no shutdown
+!
+interface GigabitEthernet0/0/0
+ ip address 172.16.1.1 255.255.255.0
+ negotiation auto
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:2::1/64
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ ip address 192.168.1.1 255.255.255.0
+ negotiation auto
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:1::1/64
+ no shutdown
+!
+interface Serial0/1/0
+ no ip address
+ no shutdown
+!
+interface Serial0/1/1
+ no ip address
+ no shutdown
+!
+ip forward-protocol nd
+no ip http server
+ip http secure-server
+ip route 0.0.0.0 0.0.0.0 172.168.1.2
+ip route 0.0.0.0 0.0.0.0 172.16.1.2
+ip route 0.0.0.0 0.0.0.0 192.168.1.2 80
+ip route 10.2.0.0 255.255.255.0 192.168.1.2
+!
+!
+ipv6 route ::/0 2001:DB8:ACAD:2::2
+!
+!
+!
+!
+control-plane
+!
+banner motd ^CWarning! Unauthorized Access is Prohibited.^C
+!
+line con 0
+ password 7 05080F1C2243
+ logging synchronous
+ login
+ transport input none
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ password 7 00071A150754
+ login
+!
+!
+!
+!
+!
+!
+end

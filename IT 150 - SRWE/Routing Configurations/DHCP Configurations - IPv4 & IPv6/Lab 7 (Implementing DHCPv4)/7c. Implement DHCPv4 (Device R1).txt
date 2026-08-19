@@ -1,0 +1,159 @@
+!! NETLAB+ saved configuration: time="2026-06-27 20:09:00 UTC" device="R1" hardware="C4221-S01" reservation="390"
+!
+! Last configuration change at 14:40:45 UTC Sat Jun 27 2026
+! NVRAM config last updated at 15:07:45 UTC Sat Jun 27 2026
+!
+version 16.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+platform qfp utilization monitor load 80
+platform punt-keepalive disable-kernel-core
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$9mON$mTuPDLaPeT2d4Cv7O3.2g/
+!
+no aaa new-model
+!
+no ip domain lookup
+ip dhcp excluded-address 192.168.1.1 192.168.1.3
+ip dhcp excluded-address 192.168.1.65 192.168.1.68
+ip dhcp excluded-address 192.168.1.97 192.168.1.99
+!
+ip dhcp pool R2_Client_LAN
+ network 192.168.1.96 255.255.255.240
+ domain-name ccna-lab.com
+ default-router 192.168.1.97 
+ lease 2 12 30
+!
+ip dhcp pool Local_Client_Devices
+ network 192.168.1.0 255.255.255.192
+ domain-name ccna-lab.com
+ default-router 192.168.1.1 
+ lease 2 12 30
+!
+!
+!
+login on-success log
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+no license smart enable
+diagnostic bootup level minimal
+!
+spanning-tree extend system-id
+!
+!
+!
+!
+redundancy
+ mode none
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface GigabitEthernet0/0/0
+ ip address 10.0.0.1 255.255.255.252
+ negotiation auto
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ negotiation auto
+ no shutdown
+!
+interface GigabitEthernet0/0/1.100
+ description Subinterface for VLAN 100
+ encapsulation dot1Q 100
+ ip address 192.168.1.1 255.255.255.192
+ no shutdown
+!
+interface GigabitEthernet0/0/1.200
+ description Subinterface for VLAN 200
+ encapsulation dot1Q 200
+ ip address 192.168.1.65 255.255.255.224
+ no shutdown
+!
+interface GigabitEthernet0/0/1.1000
+ description interface for Native VLAN 1000
+ encapsulation dot1Q 1000 native
+ no shutdown
+!
+interface Serial0/1/0
+ no ip address
+ no shutdown
+!
+interface Serial0/1/1
+ no ip address
+ no shutdown
+!
+ip forward-protocol nd
+no ip http server
+ip http secure-server
+ip route 0.0.0.0 0.0.0.0 10.0.0.2
+!
+!
+!
+!
+!
+!
+control-plane
+!
+banner motd ^CUnauthorized Access is Prohibited.^C
+!
+line con 0
+ password 7 05080F1C2243
+ logging synchronous
+ login
+ transport input none
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ password 7 045802150C2E
+ login
+!
+!
+!
+!
+!
+!
+end

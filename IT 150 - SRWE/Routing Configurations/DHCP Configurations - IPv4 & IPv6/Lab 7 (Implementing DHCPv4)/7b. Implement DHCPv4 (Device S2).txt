@@ -1,0 +1,147 @@
+!! NETLAB+ saved configuration: time="2026-06-27 20:09:01 UTC" device="S3" hardware="C2960" reservation="390"
+!
+! Last configuration change at 01:33:22 UTC Sat Jun 27 2026
+! NVRAM config last updated at 03:08:37 UTC Sat Jun 27 2026
+!
+version 15.2
+no service pad
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+!
+hostname S2
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 9 $9$yk518nfb0Nldxb$AlFnwTtduVOQmTFEqVPCgfOd237Khinm8/LmRKLoa1s
+!
+no aaa new-model
+system mtu routing 1500
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+vlan internal allocation policy ascending
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/1
+ shutdown
+!
+interface FastEthernet0/2
+ shutdown
+!
+interface FastEthernet0/3
+ shutdown
+!
+interface FastEthernet0/4
+ shutdown
+!
+interface FastEthernet0/5
+ no shutdown
+!
+interface FastEthernet0/6
+ shutdown
+!
+interface FastEthernet0/7
+ shutdown
+!
+interface FastEthernet0/8
+ shutdown
+!
+interface FastEthernet0/9
+ shutdown
+!
+interface FastEthernet0/10
+ shutdown
+!
+interface FastEthernet0/11
+ shutdown
+!
+interface FastEthernet0/12
+ shutdown
+!
+interface FastEthernet0/13
+ shutdown
+!
+interface FastEthernet0/14
+ shutdown
+!
+interface FastEthernet0/15
+ shutdown
+!
+interface FastEthernet0/16
+ shutdown
+!
+interface FastEthernet0/17
+ shutdown
+!
+interface FastEthernet0/18
+ no shutdown
+!
+interface FastEthernet0/19
+ shutdown
+!
+interface FastEthernet0/20
+ shutdown
+!
+interface FastEthernet0/21
+ shutdown
+!
+interface FastEthernet0/22
+ shutdown
+!
+interface FastEthernet0/23
+ shutdown
+!
+interface FastEthernet0/24
+ shutdown
+!
+interface GigabitEthernet0/1
+ shutdown
+!
+interface GigabitEthernet0/2
+ shutdown
+!
+interface Vlan1
+ ip address 192.168.1.98 255.255.255.240
+ shutdown
+!
+ip default-gateway 192.168.1.97
+ip http server
+ip http secure-server
+!
+banner motd ^CUnauthorized Access is Prohibited.^C
+!
+line con 0
+ password 7 104D000A0618
+ logging synchronous
+ login
+line vty 0 4
+ password 7 104D000A0618
+ login
+ transport input ssh
+line vty 5 15
+ password 7 104D000A0618
+ login
+ transport input ssh
+!
+end

@@ -1,0 +1,148 @@
+!! NETLAB+ saved configuration: time="2026-06-07 22:29:06 UTC" device="R1" hardware="C4221-S01" reservation="66"
+!
+! Last configuration change at 16:52:07 Central Sun Jun 7 2026
+!
+version 16.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+platform qfp utilization monitor load 80
+platform punt-keepalive disable-kernel-core
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+security passwords min-length 12
+enable password 7 06420C285F4D065835253B3D46
+!
+no aaa new-model
+clock timezone Central 1 0
+!
+no ip domain lookup
+ip domain name ccna-lab.com
+!
+!
+!
+login block-for 120 attempts 3 within 60
+login on-success log
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+ipv6 unicast-routing
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+no license smart enable
+diagnostic bootup level minimal
+!
+spanning-tree extend system-id
+!
+!
+!
+username SSHadmin secret 5 $1$CQeC$V1knfnPM4RV/1WFERzw9v/
+!
+redundancy
+ mode none
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface Loopback0
+ description Loopback interface
+ ip address 10.0.0.1 255.255.255.0
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:2::1/64
+ no shutdown
+!
+interface GigabitEthernet0/0/0
+ description Connection to PC-B
+ ip address 192.168.0.1 255.255.255.0
+ negotiation auto
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD::1/64
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ description Connection to S1 LAN
+ ip address 192.168.1.1 255.255.255.0
+ negotiation auto
+ ipv6 address FE80::1 link-local
+ ipv6 address 2001:DB8:ACAD:1::1/64
+ no shutdown
+!
+interface Serial0/1/0
+ no ip address
+ no shutdown
+!
+interface Serial0/1/1
+ no ip address
+ no shutdown
+!
+ip forward-protocol nd
+no ip http server
+ip http secure-server
+!
+!
+!
+!
+!
+!
+!
+control-plane
+!
+banner motd ^CAuthorized Users Only! Unauthorized Access is Prohibited.^C
+!
+line con 0
+ session-timeout 4 
+ password 7 114D1A0C0411044D4509040A62
+ logging synchronous
+ login
+ transport input none
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ session-timeout 4 
+ password 7 06420C285F4D06584421263246
+ login local
+ transport input ssh
+!
+!
+!
+!
+!
+!
+end

@@ -1,0 +1,133 @@
+!! NETLAB+ saved configuration: time="2026-07-07 06:39:16 UTC" device="R1" hardware="C4221-S01" reservation="512"
+!
+! Last configuration change at 17:07:29 UTC Mon Jul 6 2026
+!
+version 16.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+platform qfp utilization monitor load 80
+platform punt-keepalive disable-kernel-core
+!
+hostname R1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+no ip domain lookup
+ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp excluded-address 192.168.10.201 192.168.10.202
+!
+ip dhcp pool Students
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1 
+ domain-name CCNA2.Lab-11.6.2
+!
+!
+!
+login on-success log
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+no license smart enable
+diagnostic bootup level minimal
+!
+spanning-tree extend system-id
+!
+!
+!
+!
+redundancy
+ mode none
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface Loopback0
+ ip address 10.10.1.1 255.255.255.0
+ no shutdown
+!
+interface GigabitEthernet0/0/0
+ no ip address
+ negotiation auto
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ description Link to S1 Port 5
+ ip dhcp relay information trusted
+ ip address 192.168.10.1 255.255.255.0
+ negotiation auto
+ no shutdown
+!
+interface Serial0/1/0
+ no ip address
+ no shutdown
+!
+interface Serial0/1/1
+ no ip address
+ no shutdown
+!
+ip forward-protocol nd
+no ip http server
+ip http secure-server
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+line con 0
+ exec-timeout 0 0
+ logging synchronous
+ transport input none
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login
+!
+!
+!
+!
+!
+!
+end

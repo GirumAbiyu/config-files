@@ -1,0 +1,128 @@
+!! NETLAB+ saved configuration: time="2026-06-27 20:08:59 UTC" device="R3" hardware="C4221-S01" reservation="390"
+!
+! Last configuration change at 14:59:30 UTC Sat Jun 27 2026
+! NVRAM config last updated at 15:08:02 UTC Sat Jun 27 2026
+!
+version 16.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+service password-encryption
+platform qfp utilization monitor load 80
+platform punt-keepalive disable-kernel-core
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+enable secret 5 $1$d2Nk$PtkozJrwvKr.Mo9q6jlnR1
+!
+no aaa new-model
+!
+no ip domain lookup
+!
+!
+!
+login on-success log
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+no license smart enable
+diagnostic bootup level minimal
+!
+spanning-tree extend system-id
+!
+!
+!
+!
+redundancy
+ mode none
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface GigabitEthernet0/0/0
+ ip address 10.0.0.2 255.255.255.252
+ negotiation auto
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ ip address 192.168.1.97 255.255.255.240
+ ip helper-address 10.0.0.1
+ negotiation auto
+ no shutdown
+!
+interface Serial0/1/0
+ no ip address
+ no shutdown
+!
+interface Serial0/1/1
+ no ip address
+ no shutdown
+!
+ip forward-protocol nd
+no ip http server
+ip http secure-server
+ip route 0.0.0.0 0.0.0.0 10.0.0.1
+!
+!
+!
+!
+!
+!
+control-plane
+!
+banner motd ^CUnauthorized Access is Prohibited.^C
+!
+line con 0
+ password 7 060506324F41
+ logging synchronous
+ login
+ transport input none
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ password 7 094F471A1A0A
+ login
+!
+!
+!
+!
+!
+!
+end

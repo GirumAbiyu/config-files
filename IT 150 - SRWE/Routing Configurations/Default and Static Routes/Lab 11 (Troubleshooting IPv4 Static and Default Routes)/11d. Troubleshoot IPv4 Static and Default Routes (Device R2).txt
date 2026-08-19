@@ -1,0 +1,140 @@
+!! NETLAB+ saved configuration: time="2026-07-23 20:48:28 UTC" device="R3" hardware="C4221-S01" reservation="654"
+!
+! Last configuration change at 01:56:47 UTC Thu Jul 23 2026
+!
+version 16.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+platform qfp utilization monitor load 80
+platform punt-keepalive disable-kernel-core
+!
+hostname R2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+no ip domain lookup
+!
+!
+!
+login on-success log
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+ipv6 unicast-routing
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+no license smart enable
+diagnostic bootup level minimal
+!
+spanning-tree extend system-id
+!
+!
+!
+!
+redundancy
+ mode none
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface Loopback1
+ ip address 172.16.2.1 255.255.255.0
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:ACAD:172::1/64
+ no shutdown
+!
+interface Loopback2
+ ip address 209.165.200.129 255.255.255.128
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:ACAD:210::1/64
+ no shutdown
+!
+interface GigabitEthernet0/0/0
+ ip address 192.168.0.14 255.255.255.240
+ negotiation auto
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:ACAD::14/64
+ no shutdown
+!
+interface GigabitEthernet0/0/1
+ ip address 192.168.0.30 255.255.255.240
+ negotiation auto
+ ipv6 address FE80::2 link-local
+ ipv6 address 2001:DB8:ACAD:16::2/64
+ no shutdown
+!
+interface Serial0/1/0
+ no ip address
+ no shutdown
+!
+interface Serial0/1/1
+ no ip address
+ no shutdown
+!
+ip forward-protocol nd
+no ip http server
+ip http secure-server
+ip route 0.0.0.0 0.0.0.0 192.168.0.17
+!
+!
+ipv6 route 2001:DB8:ACAD:209::/64 2001:DB7:ACAD:16::1
+ipv6 route ::/0 2001:DB8:ACAD:15::1
+ipv6 route ::/0 2001:DB8:ACAD::1 90
+!
+!
+!
+!
+control-plane
+!
+!
+line con 0
+ logging synchronous
+ transport input none
+ stopbits 1
+line aux 0
+ stopbits 1
+line vty 0 4
+ login
+!
+!
+!
+!
+!
+!
+end
